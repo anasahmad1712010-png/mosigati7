@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر موسيقاتي - المنتجات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html"><img src="images/home.png" width="20"> الرئيسية</a></li>
+            <li><a href="store.html" class="active"><img src="images/store.png" width="20"> المتجر</a></li>
+            <li><a href="gifts.html"><img src="images/gifts.jpg" width="20"> الهدايا</a></li>
+            <li><a href="about.html"><img src="images/about.png" width="20"> من نحن</a></li>
+            <li><a href="contact.html"><img src="images/contact.jpg" width="20"> تواصل معنا</a></li>
+            <li><a href="cart.html"><img src="images/cart.jpg" width="25"> سلة التسوق</a></li>
+            <li><a href="offer.html"><img src="images/offer.webp" width="25"> العروض الخاصة</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>جميع المنتجات</h1>
+        <div class="categories">
+            <button class="active">الكل</button>
+            <button>آلات موسيقية</button>
+            <button>بيانو</button>
+            <button>أوتار</button>
+            <button>إيقاع</button>
+            <button>استوديو</button>
+            <button>عروض خاصة</button>
+        </div>
+    </header>
+
+    <main class="products">
+        
+        <div class="product-card" data-id="guitar" data-name="جيتار كلاسيكي" data-price="120">
+            <img src="images/guitar.jpg" alt="جيتار كلاسيكي">
+            <h3>جيتار كلاسيكي</h3>
+            <p class="price">JOD 120</p>
+            <button class="btn-add-to-cart" type="button">أضف للسلة</button>
+        </div>
+        <div class="product-card" data-id="violin" data-name="كمان احترافي" data-price="250">
+            <img src="images/violin.jpg" alt="كمان احترافي">
+            <h3>كمان احترافي</h3>
+            <p class="price">JOD 250</p>
+            <button class="btn-add-to-cart" type="button">أضف للسلة</button>
+        </div>
+        <div class="product-card" data-id="piano" data-name="بيانو رقمي" data-price="120">
+            <img src="images/piano.jpg" alt="بيانو رقمي">
+            <h3>بيانو رقمي</h3>
+            <p class="price">JOD 120</p>
+            <button class="btn-add-to-cart" type="button">أضف للسلة</button>
+        </div>
+        <div class="product-card" data-id="oud" data-name="عود شرقي" data-price="300">
+            <img src="images/oud.jpg" alt="عود شرقي">
+            <h3>عود شرقي</h3>
+            <p class="price">JOD 300</p>
+            <button class="btn-add-to-cart" type="button">أضف للسلة</button>
+        </div>
+        <div class="product-card" data-id="studio" data-name="استوديو تسجيل" data-price="300">
+            <img src="images/studio.jpg" alt="استوديو تسجيل">
+            <h3>استوديو تسجيل</h3>
+            <p class="price">JOD 300</p>
+            <button class="btn-add-to-cart" type="button">أضف للسلة</button>
+        </div>
+        
+        <div class="product-card" data-id="drums" data-name="طبول" data-price="140">
+            <img src="images/drums.png" alt="طبول">
+            <h3>طبول</h3>
+            <p class="price">JOD 140</p>
+            <button class="btn-add-to-cart" type="button">أضف للسلة</button>
+        </div>
+        <div class="product-card" data-id="sax" data-name="ساكسفون" data-price="220">
+            <img src="images/saxophone.jpg" alt="ساكسفون">
+            <h3>ساكسفون</h3>
+            <p class="price">JOD 220</p>
+            <button class="btn-add-to-cart" type="button">أضف للسلة</button>
+        </div>
+        <div class="product-card" data-id="keyboard" data-name="بيانو كهربائي" data-price="210">
+            <img src="images/keyboard2.jpg" alt="بيانو كهربائي">
+            <h3>بيانو كهربائي</h3>
+            <p class="price">JOD 210</p>
+            <button class="btn-add-to-cart" type="button">أضف للسلة</button>
+        </div>
+        <div class="product-card" data-id="accordion" data-name="أكورديون" data-price="320">
+            <img src="images/accordion.jpg" alt="أكورديون">
+            <h3>أكورديون</h3>
+            <p class="price">JOD 320</p>
+            <button class="btn-add-to-cart" type="button">أضف للسلة</button>
+        </div>
+    </main>
+
+    <script>
+        const CART_KEY = 'mosiqati_cart';
+
+        function loadCart() {
+            try {
+                return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        }
+
+        function upsertItem({ id, name, price }) {
+            const cart = loadCart();
+            const idx = cart.findIndex(i => i.id === id);
+            if (idx >= 0) {
+                cart[idx].qty += 1;
+            } else {
+                cart.push({ id, name, price: Number(price), qty: 1 });
+            }
+            saveCart(cart);
+            return cart;
+        }
+
+        document.querySelectorAll('.product-card .btn-add-to-cart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.product-card');
+                const id = card.dataset.id;
+                const name = card.dataset.name;
+                const price = card.dataset.price;
+                upsertItem({ id, name, price });
+                alert('تمت الإضافة للسلة!');
+            });
+        });
+    </script>
+
+    <footer>
+        <p>شحن موسيقاتي لجميع المناطق  الدفع عند الاستلام  ضمان جودة %100</p>
+    </footer>
+</body>
+</html>

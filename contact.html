@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر موسيقاتي - تواصل معنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html"><img src="images/home.png" width="20"> الرئيسية</a></li>
+            <li><a href="store.html"><img src="images/store.png" width="20"> المتجر</a></li>
+            <li><a href="gifts.html"><img src="images/gifts.jpg" width="20"> الهدايا</a></li>
+            <li><a href="about.html"><img src="images/about.png" width="20"> من نحن</a></li>
+            <li><a href="contact.html" class="active"><img src="images/contact.jpg" width="20"> تواصل معنا</a></li>
+            <li><a href="cart.html"><img src="images/cart.jpg" width="25"> سلة التسوق</a></li>
+            <li><a href="offer.html"><img src="images/offer.webp" width="25"> العروض الخاصة</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>تواصل معنا</h1>
+        <p>نموذج تواصل وقنوات السوشيال ميديا</p>
+        <form>
+            <input type="text" placeholder="الاسم" required>
+            <input type="email" placeholder="الإيميل" required>
+            <input type="text" placeholder="رقم الهاتف" required>
+            <textarea placeholder="الرسالة" rows="6" required></textarea>
+            <button type="submit">إرسال</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>شحن موسيقاتي لجميع المناطق • الدفع عند الاستلام • ضمان جودة 10%</p>
+    </footer>
+
+</body>
+</html>
+ <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #111;
+            color: #fff;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            padding: 10px;
+            background-color: #222;
+            justify-content: center;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        nav ul li a.active {
+            color: #ff0080;
+        }
+        main {
+            max-width: 500px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        main h1 {
+            margin-bottom: 10px;
+        }
+        main p {
+            margin-bottom: 30px;
+        }
+        form {
+            display: flex;
+            flex-direction: column; /* ترتيب العمودي */
+            gap: 15px;
+        }
+        form input, form textarea, form button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            box-sizing: border-box;
+        }
+        form input, form textarea {
+            background-color: #222;
+            color: #fff;
+        }
+        form input::placeholder, form textarea::placeholder {
+            color: #ccc;
+        }
+        form button {
+            background-color: #00c292;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        form button:hover {
+            background-color: #009f7a;
+        }
+       
+    </style>

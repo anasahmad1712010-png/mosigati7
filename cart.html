@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة التسوق - موسيقاتي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html"><img src="images/home.png" width="20"> الرئيسية</a></li>
+            <li><a href="store.html"><img src="images/store.png" width="20"> المتجر</a></li>
+            <li><a href="gifts.html"><img src="images/gifts.jpg" width="20"> الهدايا</a></li>
+            <li><a href="about.html"><img src="images/about.png" width="20"> من نحن</a></li>
+            <li><a href="contact.html"><img src="images/contact.jpg" width="20"> تواصل معنا</a></li>
+            <li><a href="cart.html" class="active"><img src="images/cart.jpg" width="25"> سلة التسوق</a></li>
+            <li><a href="offer.html"><img src="images/offer.webp" width="25"> العروض الخاصة</a></li>
+        </ul>
+    </nav>
+
+    <main class="cart">
+        <h2 class="cart-title">سلة التسوق</h2>
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <div class="cart-summary">
+            <div class="cart-total">
+                <span>الإجمالي</span>
+                <strong id="cart-total-price">JOD 0</strong>
+            </div>
+
+            <div class="cart-actions">
+                <button id="cart-clear" type="button" class="btn-danger">تفريغ السلة</button>
+                <a href="store.html" class="btn-primary">متابعة التسوق</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>شحن موسيقاتي لجميع المناطق  الدفع عند الاستلام  ضمان جودة %100</p>
+    </footer>
+
+    <script>
+        const CART_KEY = 'mosiqati_cart';
+
+        function loadCart() {
+            try {
+                return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        }
+
+        function formatJOD(amount) {
+            const num = Number(amount) || 0;
+            return `JOD ${num.toFixed(0)}`;
+        }
+
+        function renderCart() {
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const cart = loadCart();
+
+            if (!cart.length) {
+                itemsEl.innerHTML = `
+                    <div class="cart-empty">
+                        السلة فارغة. <a href="store.html">تسوق الآن</a>
+                    </div>
+                `;
+                totalEl.textContent = 'JOD 0';
+                return;
+            }
+
+            let total = 0;
+            itemsEl.innerHTML = cart.map(item => {
+                const line = item.price * item.qty;
+                total += line;
+
+                return `
+                    <div class="cart-item" data-id="${item.id}">
+                        <div class="cart-item-info">
+                            <strong class="cart-item-name">${item.name}</strong>
+                            <span class="cart-item-price">السعر: ${formatJOD(item.price)}</span>
+                        </div>
+
+                        <div class="cart-item-controls">
+                            <button class="qty-btn" data-action="dec" type="button">-</button>
+                            <span class="qty" data-qty>${item.qty}</span>
+                            <button class="qty-btn" data-action="inc" type="button">+</button>
+                        </div>
+
+                        <div class="cart-item-line">
+                            <strong>${formatJOD(line)}</strong>
+                            <button class="cart-remove" type="button">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = formatJOD(total);
+        }
+
+        function changeQty(id, delta) {
+            const cart = loadCart();
+            const idx = cart.findIndex(i => i.id === id);
+            if (idx < 0) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+
+            saveCart(cart);
+            renderCart();
+        }
+
+        function removeItem(id) {
+            const cart = loadCart().filter(i => i.id !== id);
+            saveCart(cart);
+            renderCart();
+        }
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target;
+            if (!btn) return;
+
+            if (btn.classList.contains('qty-btn')) {
+                const row = btn.closest('.cart-item');
+                const id = row?.dataset?.id;
+                const action = btn.dataset.action;
+                if (!id) return;
+
+                changeQty(id, action === 'inc' ? 1 : -1);
+            }
+
+            if (btn.classList.contains('cart-remove')) {
+                const row = btn.closest('.cart-item');
+                const id = row?.dataset?.id;
+                if (!id) return;
+                removeItem(id);
+            }
+        });
+
+        document.getElementById('cart-clear')?.addEventListener('click', () => {
+            saveCart([]);
+            renderCart();
+        });
+
+        renderCart();
+    </script>
+</body>
+</html>
+
